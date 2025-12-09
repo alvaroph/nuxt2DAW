@@ -1,55 +1,37 @@
 <script setup>
-import { ref, onMounted } from "vue";
-
-// Estat per controlar la càrrega i les dades
-const carregant = ref(true);
-const dadesPortada = ref({
-  titol: "",
-  subtitol: "",
-  descripcio: "",
-  funcionalitats: [],
-});
-
-// Simulem una crida a una API externa (això és el que fa que el contingut sigui dinàmic)
-const obtenirDadesDelServidor = async () => {
-  // Simulem un retard de xarxa de 1.5 segons
-  await new Promise((resolve) => setTimeout(resolve, 1500));
-
-  // Aquestes dades arriben "després" que el navegador carregui l'HTML inicial
-  dadesPortada.value = {
-    titol: "El Rebost del Col·leccionista",
-    subtitol: "Preserva el llegat culinari, recepta a recepta.",
-    descripcio:
-      "Benvingut al teu santuari gastronòmic digital. Aquesta plataforma està dissenyada per als qui no només cuinen, sinó que atresoren sabors. Aquí podràs catalogar les receptes de l'àvia, els descobriments de viatges i les teves pròpies creacions.",
-    funcionalitats: [
-      {
-        id: 1,
-        icona: "📚",
-        titol: "Catalogació Avançada",
-        text: "Organitza per ingredients, temps o origen.",
-      },
-      {
-        id: 2,
-        icona: "🔍",
-        titol: "Cercador Intel·ligent",
-        text: "Troba aquell plat oblidat en segons.",
-      },
-      {
-        id: 3,
-        icona: "🔒",
-        titol: "Privadesa Total",
-        text: "Les teves receptes secretes estan segures aquí.",
-      },
-    ],
-  };
-
-  carregant.value = false;
-};
-
-// Quan el component es munta al navegador (Client Side), demanem les dades
-onMounted(() => {
-  obtenirDadesDelServidor();
-});
+// Utilitzem useAsyncData per a la càrrega de dades al servidor (SSR)
+const { data: dadesPortada, pending: carregant } = await useAsyncData(
+  "dades-portada",
+  () => {
+    // Retornem les dades directament sense retard artificial
+    return Promise.resolve({
+      titol: "El Rebost del Col·leccionista",
+      subtitol: "Preserva el llegat culinari, recepta a recepta.",
+      descripcio:
+        "Benvingut al teu santuari gastronòmic digital. Aquesta plataforma està dissenyada per als qui no només cuinen, sinó que atresoren sabors. Aquí podràs catalogar les receptes de l'àvia, els descobriments de viatges i les teves pròpies creacions.",
+      funcionalitats: [
+        {
+          id: 1,
+          icona: "📚",
+          titol: "Catalogació Avançada",
+          text: "Organitza per ingredients, temps o origen.",
+        },
+        {
+          id: 2,
+          icona: "🔍",
+          titol: "Cercador Intel·ligent",
+          text: "Troba aquell plat oblidat en segons.",
+        },
+        {
+          id: 3,
+          icona: "🔒",
+          titol: "Privadesa Total",
+          text: "Les teves receptes secretes estan segures aquí.",
+        },
+      ],
+    });
+  }
+);
 </script>
 
 <template>
