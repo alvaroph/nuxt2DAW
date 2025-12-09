@@ -1,47 +1,48 @@
 <script setup>
-import { ref, onMounted } from 'vue';
+import { ref, onMounted } from "vue";
 
 // Estat per controlar la càrrega i les dades
 const carregant = ref(true);
 const dadesPortada = ref({
-  titol: '',
-  subtitol: '',
-  descripcio: '',
-  funcionalitats: []
+  titol: "",
+  subtitol: "",
+  descripcio: "",
+  funcionalitats: [],
 });
 
 // Simulem una crida a una API externa (això és el que fa que el contingut sigui dinàmic)
 const obtenirDadesDelServidor = async () => {
   // Simulem un retard de xarxa de 1.5 segons
-  await new Promise(resolve => setTimeout(resolve, 1500));
+  await new Promise((resolve) => setTimeout(resolve, 1500));
 
   // Aquestes dades arriben "després" que el navegador carregui l'HTML inicial
   dadesPortada.value = {
     titol: "El Rebost del Col·leccionista",
     subtitol: "Preserva el llegat culinari, recepta a recepta.",
-    descripcio: "Benvingut al teu santuari gastronòmic digital. Aquesta plataforma està dissenyada per als qui no només cuinen, sinó que atresoren sabors. Aquí podràs catalogar les receptes de l'àvia, els descobriments de viatges i les teves pròpies creacions.",
+    descripcio:
+      "Benvingut al teu santuari gastronòmic digital. Aquesta plataforma està dissenyada per als qui no només cuinen, sinó que atresoren sabors. Aquí podràs catalogar les receptes de l'àvia, els descobriments de viatges i les teves pròpies creacions.",
     funcionalitats: [
       {
         id: 1,
-        icona: '📚',
-        titol: 'Catalogació Avançada',
-        text: 'Organitza per ingredients, temps o origen.'
+        icona: "📚",
+        titol: "Catalogació Avançada",
+        text: "Organitza per ingredients, temps o origen.",
       },
       {
         id: 2,
-        icona: '🔍',
-        titol: 'Cercador Intel·ligent',
-        text: 'Troba aquell plat oblidat en segons.'
+        icona: "🔍",
+        titol: "Cercador Intel·ligent",
+        text: "Troba aquell plat oblidat en segons.",
       },
       {
         id: 3,
-        icona: '🔒',
-        titol: 'Privadesa Total',
-        text: 'Les teves receptes secretes estan segures aquí.'
-      }
-    ]
+        icona: "🔒",
+        titol: "Privadesa Total",
+        text: "Les teves receptes secretes estan segures aquí.",
+      },
+    ],
   };
-  
+
   carregant.value = false;
 };
 
@@ -67,9 +68,9 @@ onMounted(() => {
       </header>
 
       <section class="graella-funcionalitats">
-        <div 
-          v-for="item in dadesPortada.funcionalitats" 
-          :key="item.id" 
+        <div
+          v-for="item in dadesPortada.funcionalitats"
+          :key="item.id"
           class="targeta"
         >
           <span class="icona">{{ item.icona }}</span>
@@ -90,7 +91,7 @@ onMounted(() => {
   max-width: 1200px;
   margin: 0 auto;
   padding: 2rem;
-  font-family: 'Segoe UI', sans-serif;
+  font-family: "Segoe UI", sans-serif;
   text-align: center;
   color: #2c3e50;
 }
@@ -122,8 +123,12 @@ onMounted(() => {
 }
 
 @keyframes spin {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
 }
 
 /* Estils del contingut real */
@@ -163,7 +168,7 @@ onMounted(() => {
   border: 1px solid #eee;
   border-radius: 12px;
   background: #fff;
-  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
   transition: transform 0.3s ease;
 }
 
@@ -198,7 +203,11 @@ onMounted(() => {
 }
 
 @keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 </style>
